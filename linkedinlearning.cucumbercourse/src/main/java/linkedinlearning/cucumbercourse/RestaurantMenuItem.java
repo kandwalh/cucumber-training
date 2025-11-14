@@ -3,6 +3,8 @@ package linkedinlearning.cucumbercourse;
 public class RestaurantMenuItem {
 
   private String MenuItemName;
+  private String Description;
+  private int Price;
 
   public RestaurantMenuItem(String menuItemName, String description, int price) {
     super();
@@ -31,9 +33,8 @@ public class RestaurantMenuItem {
     return MenuItemName;
   }
 
-  private String Description;
-  private int Price;
 
+/*
   @Override
   public boolean equals(Object obj) {
     if ((obj == null)
@@ -46,10 +47,11 @@ public class RestaurantMenuItem {
     return (OtherMenuItem.getMenuItemName()).equals(this.MenuItemName);
 
   }
+     */
 
   @Override
   public int hashCode() {
-
+    // THIS IS DEAD WRONG!
     // We are returning the Geek_id
     // as a hashcode value.
     // we can also return some
@@ -58,6 +60,8 @@ public class RestaurantMenuItem {
     // Object on which it is invoked.
     // it depends on how you implement
     // hashCode() method.
-    return this.hashCode();
+    //return this.hashCode();  // ❌ CALLS ITSELF RECURSIVELY!
+
+    return MenuItemName !=null ? MenuItemName.hashCode() : 0;
   }
 }
